@@ -54,3 +54,7 @@ set(desktop_app_skip_libs
 
 add_subdirectory(cmake)
 add_subdirectory(Telegram)
+
+# Qt finds a local installation of Vulkan SDK and wants to link against it
+target_link_libraries(codegen_emoji PRIVATE ${qt_loc}/lib/Qt5VulkanSupport.lib)
+target_link_libraries(Telegram      PRIVATE ${qt_loc}/lib/Qt5VulkanSupport.lib)
