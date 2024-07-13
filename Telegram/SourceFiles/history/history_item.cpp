@@ -2110,7 +2110,7 @@ void HistoryItem::applyEdition(HistoryMessageEdition &&edition) {
 		RemoveComponents(HistoryMessageSchedulePeriod::Bit());
 	}
 
-	applyTTL(edition.ttl);
+//	applyTTL(edition.ttl);
 	setFactcheck(FromMTP(this, edition.mtpFactcheck));
 
 	finishEdition(keyboardTop);

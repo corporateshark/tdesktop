@@ -1404,7 +1404,7 @@ Media ParseMedia(
 			: Photo();
 		content.spoilered = data.is_spoiler();
 		if (const auto ttl = data.vttl_seconds()) {
-			result.ttl = ttl->v;
+//			result.ttl = ttl->v;
 			content.image.file = File();
 		}
 		result.content = content;
@@ -1420,7 +1420,7 @@ Media ParseMedia(
 			? ParseDocument(context, *document, folder, date)
 			: Document();
 		if (const auto ttl = data.vttl_seconds()) {
-			result.ttl = ttl->v;
+//			result.ttl = ttl->v;
 			content.file = File();
 		}
 		content.spoilered = data.is_spoiler();
@@ -1435,7 +1435,7 @@ Media ParseMedia(
 		result.content = ParseInvoice(data);
 	}, [&](const MTPDmessageMediaGeoLive &data) {
 		result.content = ParseGeoPoint(data.vgeo());
-		result.ttl = data.vperiod().v;
+//		result.ttl = data.vperiod().v;
 	}, [&](const MTPDmessageMediaPoll &data) {
 		result.content = ParsePoll(data);
 	}, [&](const MTPDmessageMediaToDo &data) {
