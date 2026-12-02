@@ -47,6 +47,14 @@ include(cmake/target_prepare_qrc.cmake)
 include(cmake/options.cmake)
 include(cmake/external/qt/package.cmake)
 
+if (MSVC)
+    target_link_libraries(common_options
+    INTERFACE
+        # C++/WinRT from Windows SDK 10.0.26100 needs RoOriginateLanguageException.
+        runtimeobject
+    )
+endif()
+
 set(desktop_app_skip_libs
     glibmm
     variant
